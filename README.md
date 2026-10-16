@@ -1,107 +1,87 @@
-# Full Stack FastAPI Template (Offline, Air-Gapped & Docker-Only)
+# Full Stack FastAPI Template (Offline & Air-Gapped)
 
-This repository contains a full stack web application template configured for local, offline development in air-gapped environments using Docker as the **sole dependency**. 
+Full stack web application (FastAPI backend + React/Vite frontend).
 
-No local installation of Python, Node.js, uv, or pnpm is required on your host machine.
-
----
+Development runs locally on your host. Docker is used only for the database
+(infrastructure) and production deployment.
 
 ## Prerequisites
 
-Depending on how you choose to run the development environment:
-
-- **Docker-based (Recommended)**: Only **Docker** (and Docker Compose) is required. No local Python or Node.js environment is needed.
-- **Local/Host-based**: You will need:
-  - **Docker**: For running the database container.
-  - **Python (3.13.12)**: For running the backend locally.
-  - **uv**: Python package manager.
-  - **Node.js (22)** & **pnpm**: For running the frontend locally (install pnpm via `npm install -g pnpm` or `corepack enable`).
-
----
+- Docker
+- Python 3.13.12 + [uv](https://docs.astral.sh/uv/)
+- Node.js 22 + pnpm (`npm install -g pnpm` or `corepack enable`)
 
 ## Development
 
-You can start the development environments in one of two ways:
+Run each part separately, one by one:
 
-### Option A: Docker-based (Recommended, only requires Docker on host)
+**1. Database** (from `infrastructure/postgres/`):
+```bash
+docker compose up -d
+```
 
-This mode runs the entire stack (database, migrations, backend, and frontend) inside Docker containers. Code directories are bind-mounted with hot-reloading enabled. It also extracts dependencies to the host for autocomplete/linter support.
-
-To start:
+**2. Backend** (from `backend/`):
 ```bash
 bash scripts/dev.sh
 ```
 
-- **Frontend**: http://localhost:5173 (with hot reload via Vite HMR)
-- **Backend API Docs**: http://localhost:8000/docs (Swagger UI)
-- **Adminer**: http://localhost:8080 (System: `PostgreSQL`, Server: `db`, DB/User: `app`/`postgres`, Password: `changethis`)
-
-### Option B: Local/Host-based (Requires local Python/Node.js/uv)
-
-This mode runs the database and adminer in Docker, while running the backend and frontend servers natively on your host machine.
-
-To start:
+**3. Frontend** (from `frontend/`):
 ```bash
-bash scripts/dev-local.sh
+pnpm install
+pnpm run dev
 ```
 
-- **Frontend**: http://localhost:5173 (with hot reload via Vite HMR)
-- **Backend API Docs**: http://localhost:8000/docs (Swagger UI)
-- **Adminer**: http://localhost:8080 (System: `PostgreSQL`, Server: `localhost`, DB/User: `app`/`postgres`, Password: `changethis`)
+- Frontend: http://localhost:5173
+- Backend API docs: http://localhost:8000/docs
+- Adminer: http://localhost:8080 (System: `PostgreSQL`, Server: `localhost`, DB/User: `app`/`postgres`, Password: `changethis`)
 
----
+## Production
 
-## IDE Support (Autocomplete & Linting)
+Each service and the database are handled separately:
 
-To get full editor support (autocomplete, diagnostics, types, and suggestions):
+- `infrastructure/postgres/compose.yml` — database stack
+- `backend/deploy/compose.yml` — backend stack
+- `frontend/deploy/compose.yml` — frontend (static `dist/` via nginx)
 
-1. Run `bash scripts/dev.sh` once. This extracts `node_modules` and `.venv` to your host filesystem and dynamically configures the virtualenv to use your host's Python 3.13.12 interpreter.
-2. In VS Code or Cursor, select `backend/.venv/bin/python` as your workspace interpreter.
-3. Your editor will now natively resolve all package imports and autocompletions using the Python 3.13.12 environment.
+Machine addresses are configured in each stack's `.env`:
+- `backend/deploy/.env` — `POSTGRES_SERVER` (address of the machine running Postgres)
+- `frontend/deploy/.env` — `BACKEND_HOST` (address of the machine running the backend)
 
----
+Build the backend images (from `backend/`; the builder image only when
+dependencies change):
+```bash
+docker build --network host -t backend-build:${TAG:-1.0.0} -f Dockerfile.build .
+docker build -t backend:${TAG:-1.0.0} .
+```
 
-## Client SDK Generation
+Run the backend (from `backend/deploy/`):
+```bash
+TAG=1.0.0 docker compose up -d
+```
+The backend container applies migrations and seed data automatically before starting.
 
-If you modify backend API models or routes, regenerate the frontend TypeScript client SDK inside the containers by running:
+Build the frontend dist into `frontend/dist` (from `frontend/`), then move
+it into the deploy folder (from the project root):
+```bash
+docker build -o dist .
+rm -rf frontend/deploy/dist
+cp -r frontend/dist frontend/deploy/dist
+chmod 755 frontend/deploy/dist
+docker compose -f frontend/deploy/compose.yml up -d
+```
+The `chmod` is required: `docker build -o` creates the folder with 0700
+permissions, which the nginx worker process cannot read.
+To deploy a new frontend build, repeat these steps — nginx serves the new
+files immediately.
 
+## Client SDK
+
+After changing backend routes, regenerate the TypeScript client (from `frontend/`):
 ```bash
 bash scripts/generate-client.sh
 ```
 
----
+## IDE Support
 
-## Production Build
-
-This project utilizes a **two-stage build flow** designed for fast, offline, and air-gapped deployments. By separating dependency installation from code packaging, we cache heavy dependency layers (`node_modules` and Python site-packages) so that subsequent builds only take seconds.
-
-### Step 1: Build the Builder Images (Run when dependencies change)
-
-If you modify backend dependencies ([pyproject.toml](file:///home/user/coding/full-stack-fastapi-template/backend/pyproject.toml)) or frontend dependencies ([package.json](file:///home/user/coding/full-stack-fastapi-template/frontend/package.json)), you must rebuild the builder base images:
-
-**Backend Builder:**
-```bash
-docker build --network host -t backend-builder:latest -f backend/Dockerfile.build .
-```
-
-**Frontend Builder:**
-```bash
-docker build --network host -t frontend-builder:latest -f frontend/Dockerfile.build .
-```
-
-*Note: The `--network host` flag allows the build containers to reach your local package registries (e.g., Nexus at `localhost:8081`).*
-
----
-
-### Step 2: Build the Production Images (Run when code changes)
-
-When you make changes to the source code (in `backend/app/` or `frontend/src/`), you do not need to rebuild the builders. You can build the production-ready containers immediately:
-
-```bash
-docker compose build
-```
-
-This command will:
-1. Inherit from the cached `backend-builder` and `frontend-builder` images.
-2. Inject your latest source code.
-3. Compile the frontend assets into Nginx and set up the production Uvicorn server for the backend.
+1. Run the backend once (`cd backend && bash scripts/dev.sh`) to create `backend/.venv`.
+2. Select `backend/.venv/bin/python` as the workspace interpreter in VS Code.

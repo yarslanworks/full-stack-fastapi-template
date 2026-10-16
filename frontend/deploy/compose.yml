@@ -1,0 +1,15 @@
+# Copy the dist folder here and run `chmod 755 dist/`.
+# Then run: docker compose up -d
+name: web-template-frontend
+
+services:
+  frontend:
+    image: docker.io/library/nginx:1
+    restart: always
+    ports:
+      - "80:80"
+    env_file:
+      - .env
+    volumes:
+      - ./dist:/usr/share/nginx/html:ro
+      - ./templates:/etc/nginx/templates:ro

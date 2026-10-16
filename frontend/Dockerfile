@@ -1,18 +1,18 @@
-# Build command (run this from the project root):
-# docker build -t frontend-prod:latest -f frontend/Dockerfile .
+# ---------------------------------------------------------------
+# Build and extract dist to ./dist (run this from frontend/):
+#   docker build -o dist .
+# ---------------------------------------------------------------
+ARG TAG=1.0.0
 
-# Stage 0: build-stage
-FROM frontend-builder:latest AS build-stage
+FROM frontend-build:${TAG} AS builder
 
-COPY ./frontend ./
+WORKDIR /app/frontend
+
+COPY . .
 
 RUN pnpm run build
 
+FROM scratch
 
-# Stage 1: production — serves compiled static files via nginx
-FROM nginx:1
-
-COPY --from=build-stage /app/frontend/dist/ /usr/share/nginx/html
-
-COPY ./frontend/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=builder /app/frontend/dist .
 

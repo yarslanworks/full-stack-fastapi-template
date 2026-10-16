@@ -1,0 +1,14 @@
+# Run: docker compose up -d
+
+name: web-template-backend
+
+services:
+  backend:
+    image: backend:${TAG:-1.0.0}
+    restart: always
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

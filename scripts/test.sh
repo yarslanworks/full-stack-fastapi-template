@@ -3,11 +3,12 @@
 # Exit in case of error
 set -e
 
+PROJECT_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+
 # Locate uv binary
 if command -v uv &> /dev/null; then
   UV_CMD="uv"
 else
-  PROJECT_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
   LOCAL_UV="$PROJECT_ROOT/backend/bin/uv"
   if [ -f "$LOCAL_UV" ]; then
     UV_CMD="$LOCAL_UV"
@@ -19,7 +20,7 @@ fi
 
 # Start DB dependency in Docker
 echo "Starting Postgres in Docker..."
-docker compose up -d db
+docker compose -f "$PROJECT_ROOT/infrastructure/postgres/compose.yml" --project-directory "$PROJECT_ROOT/infrastructure/postgres" up -d db
 
 # Run migrations and tests locally
 echo "Running migrations and DB setup locally..."

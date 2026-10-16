@@ -1,14 +1,18 @@
-# Build command (run this from the project root):
-# docker build -t backend-prod:latest -f backend/Dockerfile .
+# Build command (run this from backend/):
+# docker build -t backend:${TAG:-1.0.0} .
 
-FROM backend-builder:latest
+ARG TAG=1.0.0
+FROM backend-build:${TAG}
+
+LABEL org.opencontainers.image.version=${TAG}
 
 WORKDIR /app/backend
 
-COPY ./backend /app/backend
+COPY . /app/backend
 
 ENV PYTHONUNBUFFERED=1
 ENV PYTHONPATH="/app/backend"
 ENV PATH="/app/.venv/bin:$PATH"
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "4"]
+# Production entrypoint: apply migrations + seed data, then start the server
+CMD ["bash", "-c", "bash scripts/prestart.sh && uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 1"]

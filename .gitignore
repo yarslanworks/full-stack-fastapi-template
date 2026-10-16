@@ -10,3 +10,11 @@ node_modules/
 offline-cache/**/*.tar
 offline-cache/**/*.tar.gz
 offline-cache/**/*.tgz
+
+# Postgres data (infrastructure/postgres)
+infrastructure/postgres/data/postgres/
+infrastructure/postgres/data/adminer/
+
+# Frontend build output
+frontend/dist/
+frontend/deploy/dist/
