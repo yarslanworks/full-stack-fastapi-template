@@ -12,6 +12,7 @@ dependencies = [
   "httpx<1.0.0,>=0.25.1",
   "jinja2<4.0.0,>=3.1.4",
   "openai>=2.44.0",
+  "piper-tts>=1.8.0",
   "psycopg[binary]<4.0.0,>=3.1.13",
   "pwdlib[argon2,bcrypt]>=0.3.0",
   "pydantic>2.0",

@@ -69,6 +69,7 @@ dependencies = [
     { name = "httpx" },
     { name = "jinja2" },
     { name = "openai" },
+    { name = "piper-tts" },
     { name = "psycopg", extra = ["binary"] },
     { name = "pwdlib", extra = ["argon2", "bcrypt"] },
     { name = "pydantic" },
@@ -103,6 +104,7 @@ requires-dist = [
     { name = "httpx", specifier = ">=0.25.1,<1.0.0" },
     { name = "jinja2", specifier = ">=3.1.4,<4.0.0" },
     { name = "openai", specifier = ">=2.44.0" },
+    { name = "piper-tts", specifier = ">=1.8.0" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.1.13,<4.0.0" },
     { name = "pwdlib", extras = ["argon2", "bcrypt"], specifier = ">=0.3.0" },
     { name = "pydantic", specifier = ">2.0" },
@@ -515,6 +517,14 @@ wheels = [
 ]
 
 [[package]]
+name = "flatbuffers"
+version = "25.12.19"
+source = { registry = "http://localhost:8081/repository/pypi-all/simple" }
+wheels = [
+    { url = "http://localhost:8081/repository/pypi-all/packages/flatbuffers/25.12.19/flatbuffers-25.12.19-py2.py3-none-any.whl", hash = "sha256:7634f50c427838bb021c2d66a3d1168e9d199b0607e6329399f04846d42e20b4" },
+]
+
+[[package]]
 name = "greenlet"
 version = "3.5.6"
 source = { registry = "http://localhost:8081/repository/pypi-all/simple" }
@@ -817,6 +827,45 @@ wheels = [
 ]
 
 [[package]]
+name = "numpy"
+version = "2.5.5"
+source = { registry = "http://localhost:8081/repository/pypi-all/simple" }
+sdist = { url = "http://localhost:8081/repository/pypi-all/packages/numpy/2.5.5/numpy-2.5.5.tar.gz", hash = "sha256:5cddc243c75114ba845f01b1f87aca1572dbf7b6c2d88636ed3e1d2bccd7f1bf" }
+wheels = [
+    { url = "http://localhost:8081/repository/pypi-all/packages/numpy/2.5.5/numpy-2.5.5-cp313-cp313-macosx_10_13_x86_64.whl", hash = "sha256:228e3d90e967495d61ddc79dd64e95267aae3bcf1b1c516a6186429106a0b444" },
+    { url = "http://localhost:8081/repository/pypi-all/packages/numpy/2.5.5/numpy-2.5.5-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:7e71ac4284c700afa654e2d15b1b174166710dca932f24045e5dc92001b5bda0" },
+    { url = "http://localhost:8081/repository/pypi-all/packages/numpy/2.5.5/numpy-2.5.5-cp313-cp313-macosx_14_0_arm64.whl", hash = "sha256:e0cf407a83118faf0463ade48a4533982f1737c7c58aac29e08855f7d9ad2977" },
+    { url = "http://localhost:8081/repository/pypi-all/packages/numpy/2.5.5/numpy-2.5.5-cp313-cp313-macosx_14_0_x86_64.whl", hash = "sha256:ac910558645a4b006f70596b450712b8564730c1b2ac10291fcedd656d321ec0" },
+    { url = "http://localhost:8081/repository/pypi-all/packages/numpy/2.5.5/numpy-2.5.5-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:ae2b8285d0b4eed24739c3ca9ec0fa424a0247489c01e1d5fe2815a599e11d33" },
+    { url = "http://localhost:8081/repository/pypi-all/packages/numpy/2.5.5/numpy-2.5.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:824025655df929268bfe6b47ed91a00d14209a6f760847cf150be446829e1ce4" },
+    { url = "http://localhost:8081/repository/pypi-all/packages/numpy/2.5.5/numpy-2.5.5-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:4302902ebf82d37f446664757be59db53587822c8b35f16368ca69fe66ec4315" },
+    { url = "http://localhost:8081/repository/pypi-all/packages/numpy/2.5.5/numpy-2.5.5-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:3cedc2980b45794a6a2cfee9c8c3a80f04517082cc1d387e4cc895506c481696" },
+    { url = "http://localhost:8081/repository/pypi-all/packages/numpy/2.5.5/numpy-2.5.5-cp313-cp313-win32.whl", hash = "sha256:10396f7c5ebc37d8f3cbdec44e3313912ccc2dc5841cc905de5de54ebbe8e2d3" },
+    { url = "http://localhost:8081/repository/pypi-all/packages/numpy/2.5.5/numpy-2.5.5-cp313-cp313-win_amd64.whl", hash = "sha256:e0608d1585557b68dcb6a70a41654f7536567960afad79d91752d2863b242b68" },
+    { url = "http://localhost:8081/repository/pypi-all/packages/numpy/2.5.5/numpy-2.5.5-cp313-cp313-win_arm64.whl", hash = "sha256:e0b87886bb45621d9279dad4ab9f2d154b5db0b019d378c107b8f71527b06a4a" },
+]
+
+[[package]]
+name = "onnxruntime"
+version = "1.32.0"
+source = { registry = "http://localhost:8081/repository/pypi-all/simple" }
+dependencies = [
+    { name = "flatbuffers" },
+    { name = "numpy" },
+    { name = "packaging" },
+    { name = "protobuf" },
+]
+wheels = [
+    { url = "http://localhost:8081/repository/pypi-all/packages/onnxruntime/1.32.0/onnxruntime-1.32.0-cp313-cp313-macosx_14_0_arm64.whl", hash = "sha256:27bf5dad46355a8a435c9c4e1556464d99ca834ea44e0f452909712068b8821b" },
+    { url = "http://localhost:8081/repository/pypi-all/packages/onnxruntime/1.32.0/onnxruntime-1.32.0-cp313-cp313-manylinux_2_28_aarch64.whl", hash = "sha256:54d02baff2df38777b4c3cc7af326406fe8b8a48f54720f4c446d2d327920a79" },
+    { url = "http://localhost:8081/repository/pypi-all/packages/onnxruntime/1.32.0/onnxruntime-1.32.0-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:02ea12a28c069ea8510093d95a7f6ff8126bfd9fc5c0d3381c03b80fb2b424ba" },
+    { url = "http://localhost:8081/repository/pypi-all/packages/onnxruntime/1.32.0/onnxruntime-1.32.0-cp313-cp313-win_amd64.whl", hash = "sha256:c7f9aa98036ba2a47aa041a4a8c6d0a1f7bfe1bde44c131dcd15ce334f2f148d" },
+    { url = "http://localhost:8081/repository/pypi-all/packages/onnxruntime/1.32.0/onnxruntime-1.32.0-cp313-cp313-win_arm64.whl", hash = "sha256:29e4b0fdd3bea834ace358bd8c48641266ec327f730363ab0ab5d0ca574d38fe" },
+    { url = "http://localhost:8081/repository/pypi-all/packages/onnxruntime/1.32.0/onnxruntime-1.32.0-cp313-cp313t-manylinux_2_28_aarch64.whl", hash = "sha256:b01314ab8aa8176919818b19b899cd1cd72b5e4fc33e1127396f043206b6ceed" },
+    { url = "http://localhost:8081/repository/pypi-all/packages/onnxruntime/1.32.0/onnxruntime-1.32.0-cp313-cp313t-manylinux_2_28_x86_64.whl", hash = "sha256:926b6a87ffdcef56805b213807c28b97ae53763a630795baee1dfb420c2a5b68" },
+]
+
+[[package]]
 name = "openai"
 version = "3.19.0"
 source = { registry = "http://localhost:8081/repository/pypi-all/simple" }
@@ -852,6 +901,15 @@ wheels = [
 ]
 
 [[package]]
+name = "pathvalidate"
+version = "3.3.1"
+source = { registry = "http://localhost:8081/repository/pypi-all/simple" }
+sdist = { url = "http://localhost:8081/repository/pypi-all/packages/pathvalidate/3.3.1/pathvalidate-3.3.1.tar.gz", hash = "sha256:b18c07212bfead624345bb8e1d6141cdcf15a39736994ea0b94035ad2b1ba177" }
+wheels = [
+    { url = "http://localhost:8081/repository/pypi-all/packages/pathvalidate/3.3.1/pathvalidate-3.3.1-py3-none-any.whl", hash = "sha256:5263baab691f8e1af96092fa5137ee17df5bdfbd6cff1fcac4d6ef4bc2e1735f" },
+]
+
+[[package]]
 name = "pillow"
 version = "12.3.0"
 source = { registry = "http://localhost:8081/repository/pypi-all/simple" }
@@ -872,12 +930,44 @@ wheels = [
 ]
 
 [[package]]
+name = "piper-tts"
+version = "1.8.0"
+source = { registry = "http://localhost:8081/repository/pypi-all/simple" }
+dependencies = [
+    { name = "onnxruntime" },
+    { name = "pathvalidate" },
+]
+sdist = { url = "http://localhost:8081/repository/pypi-all/packages/piper-tts/1.8.0/piper_tts-1.8.0.tar.gz", hash = "sha256:830588aded347df579c91a32703e0fc2a3685d84f1e3533b14f2de69135d4904" }
+wheels = [
+    { url = "http://localhost:8081/repository/pypi-all/packages/piper-tts/1.8.0/piper_tts-1.8.0-cp39-abi3-macosx_10_9_x86_64.whl", hash = "sha256:98c7dd791b2be0f8732e5c9cefd86c54200ac0360e43c643c937bf18ac0e941a" },
+    { url = "http://localhost:8081/repository/pypi-all/packages/piper-tts/1.8.0/piper_tts-1.8.0-cp39-abi3-macosx_11_0_arm64.whl", hash = "sha256:33e7425933e9290fe651ae127916ed1ca6104cfa3d94e9049295dd3a5c449382" },
+    { url = "http://localhost:8081/repository/pypi-all/packages/piper-tts/1.8.0/piper_tts-1.8.0-cp39-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:3f60c1917de6d8e8033f395878ad3f88f6dfee88a8b05f98971a275f76a38484" },
+    { url = "http://localhost:8081/repository/pypi-all/packages/piper-tts/1.8.0/piper_tts-1.8.0-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:25b4d3f31ff70c8fa7151908e00aaa5650cbdf16bca8fcf21299f3941b89a7d3" },
+    { url = "http://localhost:8081/repository/pypi-all/packages/piper-tts/1.8.0/piper_tts-1.8.0-cp39-abi3-win_amd64.whl", hash = "sha256:5da9bfdb05dfe15da3536859d422e605483ffa6d2b3ec2c5b9593bae6b5aa6a4" },
+]
+
+[[package]]
 name = "pluggy"
 version = "1.6.0"
 source = { registry = "http://localhost:8081/repository/pypi-all/simple" }
 sdist = { url = "http://localhost:8081/repository/pypi-all/packages/pluggy/1.6.0/pluggy-1.6.0.tar.gz", hash = "sha256:7dcc130b76258d33b90f61b658791dede3486c3e6bfb003ee5c9bfb396dd22f3" }
 wheels = [
     { url = "http://localhost:8081/repository/pypi-all/packages/pluggy/1.6.0/pluggy-1.6.0-py3-none-any.whl", hash = "sha256:e920276dd6813095e9377c0bc5566d94c932c33b27a3e3945d8389c374dd4746" },
+]
+
+[[package]]
+name = "protobuf"
+version = "7.36.2"
+source = { registry = "http://localhost:8081/repository/pypi-all/simple" }
+sdist = { url = "http://localhost:8081/repository/pypi-all/packages/protobuf/7.36.2/protobuf-7.36.2.tar.gz", hash = "sha256:497d0463ff3316681da6c0b9e8d06cb465d61abce00b613ab42226175644d1bb" }
+wheels = [
+    { url = "http://localhost:8081/repository/pypi-all/packages/protobuf/7.36.2/protobuf-7.36.2-cp310-abi3-macosx_10_9_universal2.whl", hash = "sha256:cbc70b17ee27e28894c7fee8bb04be1abead49e936bc70eb60052531eee2079e" },
+    { url = "http://localhost:8081/repository/pypi-all/packages/protobuf/7.36.2/protobuf-7.36.2-cp310-abi3-manylinux2014_aarch64.whl", hash = "sha256:e11e1f0180583a2af89db6a2ecd9e8dc40aa6d2988ca175bfd0e6d12ea72d74e" },
+    { url = "http://localhost:8081/repository/pypi-all/packages/protobuf/7.36.2/protobuf-7.36.2-cp310-abi3-manylinux2014_s390x.whl", hash = "sha256:f4fee11ec330d238b34a05c9b675f693c20415d1c5bd7d5320cc2f8a798eb9cf" },
+    { url = "http://localhost:8081/repository/pypi-all/packages/protobuf/7.36.2/protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl", hash = "sha256:89f23aa53c24553a2416fd4fd1ec06f74fa42b14b546d8883128813f775bbfd2" },
+    { url = "http://localhost:8081/repository/pypi-all/packages/protobuf/7.36.2/protobuf-7.36.2-cp310-abi3-win32.whl", hash = "sha256:912c1221170e16c08d1f086762f563dd61ff83c18b5fa6652952dfaded66f728" },
+    { url = "http://localhost:8081/repository/pypi-all/packages/protobuf/7.36.2/protobuf-7.36.2-cp310-abi3-win_amd64.whl", hash = "sha256:a300819d441e078a5608c0d3c709796bb548136058fda017ae51d425b44fd353" },
+    { url = "http://localhost:8081/repository/pypi-all/packages/protobuf/7.36.2/protobuf-7.36.2-py3-none-any.whl", hash = "sha256:bdb3a345d48db958e6ce1f18e508beb0cc981d64f24088427549c866cd039f1e" },
 ]
 
 [[package]]
