@@ -37,7 +37,9 @@ def create_item(
     """
     Create new item.
     """
-    return ItemService.create_item(session=session, current_user=current_user, item_in=item_in)
+    return ItemService.create_item(
+        session=session, current_user=current_user, item_in=item_in
+    )
 
 
 @router.put("/{id}", response_model=ItemPublic)

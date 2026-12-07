@@ -1,4 +1,3 @@
-from app.models.entities import Item, User
 from app.models.dto import (
     ItemBase,
     ItemCreate,
@@ -18,6 +17,29 @@ from app.models.dto import (
     UserUpdate,
     UserUpdateMe,
 )
+from app.models.entities import Item, User
+
+__all__ = [
+    "Item",
+    "ItemBase",
+    "ItemCreate",
+    "ItemPublic",
+    "ItemsPublic",
+    "ItemUpdate",
+    "Message",
+    "NewPassword",
+    "Token",
+    "TokenPayload",
+    "UpdatePassword",
+    "User",
+    "UserBase",
+    "UserCreate",
+    "UserPublic",
+    "UserRegister",
+    "UsersPublic",
+    "UserUpdate",
+    "UserUpdateMe",
+]
 
 # Resolve circular ForwardRefs for Pydantic V2/SQLModel at runtime
 User.model_rebuild()

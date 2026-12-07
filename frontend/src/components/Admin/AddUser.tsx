@@ -1,11 +1,9 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Plus } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
-import { type UserCreate, usersCreateUser } from '@/client'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import {
@@ -28,8 +26,7 @@ import {
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { LoadingButton } from '@/components/ui/loading-button'
-import useCustomToast from '@/hooks/useCustomToast'
-import { handleError } from '@/utils'
+import { useCreateUserMutation } from '@/hooks/useUsers'
 
 interface FormData {
   email: string
@@ -43,8 +40,6 @@ interface FormData {
 const AddUser = () => {
   const { t } = useTranslation()
   const [isOpen, setIsOpen] = useState(false)
-  const queryClient = useQueryClient()
-  const { showErrorToast } = useCustomToast()
 
   const formSchema = useMemo(
     () =>
@@ -83,15 +78,10 @@ const AddUser = () => {
     },
   })
 
-  const mutation = useMutation({
-    mutationFn: (data: UserCreate) => usersCreateUser({ body: data }),
+  const mutation = useCreateUserMutation({
     onSuccess: () => {
       form.reset()
       setIsOpen(false)
-    },
-    onError: handleError.bind(showErrorToast),
-    onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: ['users'] })
     },
   })
 

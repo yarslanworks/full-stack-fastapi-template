@@ -1,10 +1,7 @@
-import uuid
-from typing import Any
-
-from sqlmodel import Session, select
+from sqlmodel import Session, col, delete, select
 
 from app.core.security import get_password_hash, verify_password
-from app.models import User, UserCreate, UserUpdate
+from app.models import Item, User, UserCreate, UserUpdate, UserUpdateMe
 from app.repositories.base_repository import BaseRepository
 
 
@@ -18,7 +15,8 @@ class UserRepositoryClass(BaseRepository[User, UserCreate, UserUpdate]):
 
     def create_user(self, session: Session, user_create: UserCreate) -> User:
         db_obj = User.model_validate(
-            user_create, update={"hashed_password": get_password_hash(user_create.password)}
+            user_create,
+            update={"hashed_password": get_password_hash(user_create.password)},
         )
         session.add(db_obj)
         session.commit()
@@ -38,6 +36,20 @@ class UserRepositoryClass(BaseRepository[User, UserCreate, UserUpdate]):
         session.refresh(db_user)
         return db_user
 
+    def update_me(self, session: Session, db_user: User, user_in: UserUpdateMe) -> User:
+        user_data = user_in.model_dump(exclude_unset=True)
+        db_user.sqlmodel_update(user_data)
+        session.add(db_user)
+        session.commit()
+        session.refresh(db_user)
+        return db_user
+
+    def delete_user_and_items(self, session: Session, db_user: User) -> None:
+        statement = delete(Item).where(col(Item.owner_id) == db_user.id)
+        session.exec(statement)
+        session.delete(db_user)
+        session.commit()
+
     # Dummy hash to use for timing attack prevention when user is not found
     DUMMY_HASH = "$argon2id$v=19$m=65536,t=3,p=4$MjQyZWE1MzBjYjJlZTI0Yw$YTU4NGM5ZTZmYjE2NzZlZjY0ZWY3ZGRkY2U2OWFjNjk"
 
@@ -46,7 +58,9 @@ class UserRepositoryClass(BaseRepository[User, UserCreate, UserUpdate]):
         if not db_user:
             verify_password(password, self.DUMMY_HASH)
             return None
-        verified, updated_password_hash = verify_password(password, db_user.hashed_password)
+        verified, updated_password_hash = verify_password(
+            password, db_user.hashed_password
+        )
         if not verified:
             return None
         if updated_password_hash:

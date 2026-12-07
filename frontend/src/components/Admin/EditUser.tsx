@@ -1,11 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Pencil } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
-import { type UserPublic, usersUpdateUser } from '@/client'
+import type { UserPublic } from '@/client'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import {
@@ -28,8 +27,7 @@ import {
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { LoadingButton } from '@/components/ui/loading-button'
-import useCustomToast from '@/hooks/useCustomToast'
-import { handleError } from '@/utils'
+import { useUpdateUserMutation } from '@/hooks/useUsers'
 
 interface FormData {
   email: string
@@ -48,8 +46,6 @@ interface EditUserProps {
 const EditUser = ({ user, onSuccess }: EditUserProps) => {
   const { t } = useTranslation()
   const [isOpen, setIsOpen] = useState(false)
-  const queryClient = useQueryClient()
-  const { showErrorToast } = useCustomToast()
 
   const formSchema = useMemo(
     () =>
@@ -88,16 +84,10 @@ const EditUser = ({ user, onSuccess }: EditUserProps) => {
     },
   })
 
-  const mutation = useMutation({
-    mutationFn: (data: FormData) =>
-      usersUpdateUser({ path: { user_id: user.id }, body: data }),
+  const mutation = useUpdateUserMutation({
     onSuccess: () => {
       setIsOpen(false)
       onSuccess()
-    },
-    onError: handleError.bind(showErrorToast),
-    onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: ['users'] })
     },
   })
 
@@ -107,7 +97,7 @@ const EditUser = ({ user, onSuccess }: EditUserProps) => {
     if (!submitData.password) {
       delete submitData.password
     }
-    mutation.mutate(submitData)
+    mutation.mutate({ id: user.id, data: submitData })
   }
 
   return (

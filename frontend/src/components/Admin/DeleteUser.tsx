@@ -1,10 +1,8 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { usersDeleteUser } from '@/client'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -17,8 +15,7 @@ import {
 } from '@/components/ui/dialog'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { LoadingButton } from '@/components/ui/loading-button'
-import useCustomToast from '@/hooks/useCustomToast'
-import { handleError } from '@/utils'
+import { useDeleteUserMutation } from '@/hooks/useUsers'
 
 interface DeleteUserProps {
   id: string
@@ -28,24 +25,12 @@ interface DeleteUserProps {
 const DeleteUser = ({ id, onSuccess }: DeleteUserProps) => {
   const { t } = useTranslation()
   const [isOpen, setIsOpen] = useState(false)
-  const queryClient = useQueryClient()
-  const { showSuccessToast, showErrorToast } = useCustomToast()
   const { handleSubmit } = useForm()
 
-  const deleteUserAction = async (id: string) => {
-    await usersDeleteUser({ path: { user_id: id } })
-  }
-
-  const mutation = useMutation({
-    mutationFn: deleteUserAction,
+  const mutation = useDeleteUserMutation({
     onSuccess: () => {
-      showSuccessToast(t('admin.successDeleted'))
       setIsOpen(false)
       onSuccess()
-    },
-    onError: handleError.bind(showErrorToast),
-    onSettled: () => {
-      queryClient.invalidateQueries()
     },
   })
 

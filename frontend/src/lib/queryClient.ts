@@ -1,9 +1,10 @@
 import { MutationCache, QueryCache, QueryClient } from '@tanstack/react-query'
 import { client } from '@/client/client.gen'
+import { env } from '@/lib/env'
 import { useAuthStore } from '@/store/useAuthStore'
 
 client.setConfig({
-  baseUrl: import.meta.env.VITE_API_URL || '',
+  baseUrl: env.apiUrl,
   credentials: 'include',
   throwOnError: true,
 })

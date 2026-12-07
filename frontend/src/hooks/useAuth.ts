@@ -46,7 +46,7 @@ const useAuth = () => {
     queryKey: ['currentUser'],
     queryFn: () => usersReadUserMe(),
     enabled: !isAuthRoute,
-    initialData: () => useAuthStore.getState().user || undefined,
+    initialData: storeUser ?? undefined,
     retry: false,
   })
 

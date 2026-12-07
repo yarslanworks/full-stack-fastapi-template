@@ -2,9 +2,9 @@ from fastapi.encoders import jsonable_encoder
 from pwdlib.hashers.bcrypt import BcryptHasher
 from sqlmodel import Session
 
-from app.repositories.user_repository import user_repository
 from app.core.security import verify_password
 from app.models import User, UserCreate, UserUpdate
+from app.repositories.user_repository import user_repository
 from tests.utils.utils import random_email, random_lower_string
 
 
@@ -22,7 +22,9 @@ def test_authenticate_user(db: Session) -> None:
     password = random_lower_string()
     user_in = UserCreate(email=email, password=password)
     user = user_repository.create_user(session=db, user_create=user_in)
-    authenticated_user = user_repository.authenticate(session=db, email=email, password=password)
+    authenticated_user = user_repository.authenticate(
+        session=db, email=email, password=password
+    )
     assert authenticated_user
     assert user.email == authenticated_user.email
 
@@ -113,7 +115,9 @@ def test_authenticate_user_with_bcrypt_upgrades_to_argon2(db: Session) -> None:
     assert user.hashed_password.startswith("$2")
 
     # Authenticate - this should upgrade the hash to argon2
-    authenticated_user = user_repository.authenticate(session=db, email=email, password=password)
+    authenticated_user = user_repository.authenticate(
+        session=db, email=email, password=password
+    )
     assert authenticated_user
     assert authenticated_user.email == email
 

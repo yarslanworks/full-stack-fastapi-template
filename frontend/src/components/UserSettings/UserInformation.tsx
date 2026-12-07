@@ -1,11 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
 
-import { type UserUpdateMe, usersUpdateUserMe } from '@/client'
+import type { UserUpdateMe } from '@/client'
 import { Button } from '@/components/ui/button'
 import {
   Form,
@@ -18,9 +17,8 @@ import {
 import { Input } from '@/components/ui/input'
 import { LoadingButton } from '@/components/ui/loading-button'
 import useAuth from '@/hooks/useAuth'
-import useCustomToast from '@/hooks/useCustomToast'
+import { useUpdateProfileMutation } from '@/hooks/useUserSettings'
 import { cn } from '@/lib/utils'
-import { handleError } from '@/utils'
 
 interface FormData {
   full_name?: string
@@ -29,8 +27,6 @@ interface FormData {
 
 const UserInformation = () => {
   const { t } = useTranslation()
-  const queryClient = useQueryClient()
-  const { showSuccessToast, showErrorToast } = useCustomToast()
   const [editMode, setEditMode] = useState(false)
   const { user: currentUser } = useAuth()
 
@@ -57,15 +53,9 @@ const UserInformation = () => {
     setEditMode(!editMode)
   }
 
-  const mutation = useMutation({
-    mutationFn: (data: UserUpdateMe) => usersUpdateUserMe({ body: data }),
+  const mutation = useUpdateProfileMutation({
     onSuccess: () => {
-      showSuccessToast(t('settings.successProfileUpdated'))
       toggleEditMode()
-    },
-    onError: handleError.bind(showErrorToast),
-    onSettled: () => {
-      queryClient.invalidateQueries()
     },
   })
 

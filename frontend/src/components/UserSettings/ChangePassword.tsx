@@ -1,11 +1,9 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useMutation } from '@tanstack/react-query'
 import { useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
 
-import { type UpdatePassword, usersUpdatePasswordMe } from '@/client'
 import {
   Form,
   FormControl,
@@ -16,8 +14,7 @@ import {
 } from '@/components/ui/form'
 import { LoadingButton } from '@/components/ui/loading-button'
 import { PasswordInput } from '@/components/ui/password-input'
-import useCustomToast from '@/hooks/useCustomToast'
-import { handleError } from '@/utils'
+import { useUpdatePasswordMutation } from '@/hooks/useUserSettings'
 
 interface FormData {
   current_password: string
@@ -27,7 +24,6 @@ interface FormData {
 
 const ChangePassword = () => {
   const { t } = useTranslation()
-  const { showSuccessToast, showErrorToast } = useCustomToast()
 
   const formSchema = useMemo(
     () =>
@@ -62,13 +58,10 @@ const ChangePassword = () => {
     },
   })
 
-  const mutation = useMutation({
-    mutationFn: (data: UpdatePassword) => usersUpdatePasswordMe({ body: data }),
+  const mutation = useUpdatePasswordMutation({
     onSuccess: () => {
-      showSuccessToast(t('settings.successPasswordUpdated'))
       form.reset()
     },
-    onError: handleError.bind(showErrorToast),
   })
 
   const onSubmit = async (data: FormData) => {

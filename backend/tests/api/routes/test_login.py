@@ -4,7 +4,7 @@ from sqlmodel import Session
 
 from app.core.config import settings
 from app.core.security import get_password_hash, verify_password
-from app.models import User, UserCreate
+from app.models import User
 from tests.utils.utils import random_email, random_lower_string
 
 
@@ -133,4 +133,3 @@ def test_login_cookie_and_logout(client: TestClient) -> None:
     client.cookies.clear()
     r_test_fail = client.post(f"{settings.API_V1_STR}/login/test-token")
     assert r_test_fail.status_code == 401
-

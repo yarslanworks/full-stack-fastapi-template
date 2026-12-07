@@ -1,5 +1,5 @@
 import uuid
-from typing import Sequence
+from collections.abc import Sequence
 
 from sqlmodel import Session, col, func, select
 
@@ -25,9 +25,7 @@ class ItemRepositoryClass(BaseRepository[Item, ItemCreate, ItemUpdate]):
 
     def count_by_owner(self, session: Session, owner_id: uuid.UUID) -> int:
         statement = (
-            select(func.count())
-            .select_from(Item)
-            .where(Item.owner_id == owner_id)
+            select(func.count()).select_from(Item).where(Item.owner_id == owner_id)
         )
         return session.exec(statement).one()
 

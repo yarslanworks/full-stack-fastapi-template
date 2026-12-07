@@ -52,3 +52,20 @@ frontend/
     ├── hooks/            # Custom React hooks
     └── routes/           # TanStack File-based routing pages
 ```
+
+---
+
+## 5. Quality Checks
+
+```bash
+pnpm run lint                 # Biome lint/format check
+pnpm run lint:arch            # FSD layer/slice import boundaries
+pnpm run lint:best-practices  # Zustand, file size, naming, env, API isolation, i18n
+pnpm run check                # lint + architecture + best practices + production build
+```
+
+`lint:arch` enforces the downward import flow
+`shared -> components -> features -> layouts -> pages -> routes -> app`.
+`lint:best-practices` keeps API access in hooks, enforces the 250-line file
+limit (UI primitives excluded), checks `en`/`tr` locale parity, and validates
+Zustand usage.

@@ -1,13 +1,12 @@
 import uuid
 
-
 from fastapi.testclient import TestClient
 from sqlmodel import Session, select
 
-from app.services.user_service import UserService
 from app.core.config import settings
 from app.core.security import verify_password
 from app.models import User, UserCreate
+from app.services.user_service import UserService
 from tests.utils.user import create_random_user
 from tests.utils.utils import random_email, random_lower_string
 
@@ -490,7 +489,9 @@ def test_delete_user_not_found(
 def test_delete_user_current_super_user_error(
     client: TestClient, superuser_token_headers: dict[str, str], db: Session
 ) -> None:
-    super_user = UserService.get_user_by_email(session=db, email=settings.FIRST_SUPERUSER)
+    super_user = UserService.get_user_by_email(
+        session=db, email=settings.FIRST_SUPERUSER
+    )
     assert super_user
     user_id = super_user.id
 

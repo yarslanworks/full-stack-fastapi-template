@@ -68,6 +68,7 @@ dependencies = [
     { name = "filetype" },
     { name = "httpx" },
     { name = "jinja2" },
+    { name = "ldap3" },
     { name = "openai" },
     { name = "piper-tts" },
     { name = "psycopg", extra = ["binary"] },
@@ -92,6 +93,7 @@ dev = [
     { name = "pytest" },
     { name = "ruff" },
     { name = "ty" },
+    { name = "types-ldap3" },
 ]
 
 [package.metadata]
@@ -103,6 +105,7 @@ requires-dist = [
     { name = "filetype", specifier = ">=1.2.0" },
     { name = "httpx", specifier = ">=0.25.1,<1.0.0" },
     { name = "jinja2", specifier = ">=3.1.4,<4.0.0" },
+    { name = "ldap3", specifier = ">=2.9.1" },
     { name = "openai", specifier = ">=2.44.0" },
     { name = "piper-tts", specifier = ">=1.8.0" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.1.13,<4.0.0" },
@@ -127,6 +130,7 @@ dev = [
     { name = "pytest", specifier = ">=7.4.3,<10.0.0" },
     { name = "ruff", specifier = ">=0.2.2,<1.0.0" },
     { name = "ty", specifier = ">=0.0.25" },
+    { name = "types-ldap3", specifier = ">=2.9.13.20251121" },
 ]
 
 [[package]]
@@ -683,6 +687,18 @@ wheels = [
 ]
 
 [[package]]
+name = "ldap3"
+version = "2.9.1"
+source = { registry = "http://localhost:8081/repository/pypi-all/simple" }
+dependencies = [
+    { name = "pyasn1" },
+]
+sdist = { url = "http://localhost:8081/repository/pypi-all/packages/ldap3/2.9.1/ldap3-2.9.1.tar.gz", hash = "sha256:f3e7fc4718e3f09dda568b57100095e0ce58633bcabbed8667ce3f8fbaa4229f" }
+wheels = [
+    { url = "http://localhost:8081/repository/pypi-all/packages/ldap3/2.9.1/ldap3-2.9.1-py2.py3-none-any.whl", hash = "sha256:5869596fc4948797020d3f03b7939da938778a0f9e2009f7a072ccf92b8e8d70" },
+]
+
+[[package]]
 name = "librt"
 version = "0.15.0"
 source = { registry = "http://localhost:8081/repository/pypi-all/simple" }
@@ -1020,6 +1036,15 @@ argon2 = [
 ]
 bcrypt = [
     { name = "bcrypt" },
+]
+
+[[package]]
+name = "pyasn1"
+version = "0.6.5"
+source = { registry = "http://localhost:8081/repository/pypi-all/simple" }
+sdist = { url = "http://localhost:8081/repository/pypi-all/packages/pyasn1/0.6.5/pyasn1-0.6.5.tar.gz", hash = "sha256:6b11616a6bcf3a40e635f082bb232fa57b5e0dd7f517bd7ddd69ec3794508a47" }
+wheels = [
+    { url = "http://localhost:8081/repository/pypi-all/packages/pyasn1/0.6.5/pyasn1-0.6.5-py3-none-any.whl", hash = "sha256:4017b0fce125096b8573b39c989fdb1a4b19cf761e683398184550fea0e66587" },
 ]
 
 [[package]]
@@ -1438,6 +1463,27 @@ dependencies = [
 sdist = { url = "http://localhost:8081/repository/pypi-all/packages/typer/0.27.2/typer-0.27.2.tar.gz", hash = "sha256:269b7eb9d3c202ca84b4bc9618cb04ebb43d3d4d1e567e4c768607232c05f945" }
 wheels = [
     { url = "http://localhost:8081/repository/pypi-all/packages/typer/0.27.2/typer-0.27.2-py3-none-any.whl", hash = "sha256:b3a5fc4342d5fc8fda8fc3010b1cf117e9249aab7fae800c2eff62fd3842d97d" },
+]
+
+[[package]]
+name = "types-ldap3"
+version = "2.9.13.20261122"
+source = { registry = "http://localhost:8081/repository/pypi-all/simple" }
+dependencies = [
+    { name = "types-pyasn1" },
+]
+sdist = { url = "http://localhost:8081/repository/pypi-all/packages/types-ldap3/2.9.13.20261122/types_ldap3-2.9.13.20261122.tar.gz", hash = "sha256:0dc949a0039012fcc6680f4f81075c269d59f4e5ed6c798663b0f3a3ef710b66" }
+wheels = [
+    { url = "http://localhost:8081/repository/pypi-all/packages/types-ldap3/2.9.13.20261122/types_ldap3-2.9.13.20261122-py3-none-any.whl", hash = "sha256:fd901bd78dd7f8a92de8a2d2cd750e5815a0a0e5cb671a5ae5b46f739a4f2e16" },
+]
+
+[[package]]
+name = "types-pyasn1"
+version = "0.6.0.20261113"
+source = { registry = "http://localhost:8081/repository/pypi-all/simple" }
+sdist = { url = "http://localhost:8081/repository/pypi-all/packages/types-pyasn1/0.6.0.20261113/types_pyasn1-0.6.0.20261113.tar.gz", hash = "sha256:d6d480ba957d270ed6d8f93d875294bb996ed073d69aec37988297e4b5057d63" }
+wheels = [
+    { url = "http://localhost:8081/repository/pypi-all/packages/types-pyasn1/0.6.0.20261113/types_pyasn1-0.6.0.20261113-py3-none-any.whl", hash = "sha256:ded28464e016027cb24a62bc7118b81e4baff436ac61abbfeed25209c438b161" },
 ]
 
 [[package]]

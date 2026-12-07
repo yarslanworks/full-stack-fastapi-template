@@ -14,4 +14,3 @@ def create_random_item(db: Session) -> Item:
     description = random_lower_string()
     item_in = ItemCreate(title=title, description=description)
     return item_repository.create(session=db, obj_in=item_in, owner_id=owner_id)
-

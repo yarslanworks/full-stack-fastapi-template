@@ -1,8 +1,6 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { usersDeleteUserMe } from '@/client'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -16,25 +14,15 @@ import {
 } from '@/components/ui/dialog'
 import { LoadingButton } from '@/components/ui/loading-button'
 import useAuth from '@/hooks/useAuth'
-import useCustomToast from '@/hooks/useCustomToast'
-import { handleError } from '@/utils'
+import { useDeleteAccountMutation } from '@/hooks/useUserSettings'
 
 const DeleteConfirmation = () => {
   const { t } = useTranslation()
-  const queryClient = useQueryClient()
-  const { showErrorToast } = useCustomToast()
   const { handleSubmit } = useForm()
   const { logout } = useAuth()
 
-  const mutation = useMutation({
-    mutationFn: () => usersDeleteUserMe(),
-    onSuccess: async () => {
-      await logout()
-    },
-    onError: handleError.bind(showErrorToast),
-    onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: ['currentUser'] })
-    },
+  const mutation = useDeleteAccountMutation({
+    onSuccess: () => logout(),
   })
 
   const onSubmit = async () => {

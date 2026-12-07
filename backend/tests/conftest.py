@@ -4,11 +4,11 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import text
 from sqlalchemy.engine import make_url
-from sqlmodel import SQLModel, Session, create_engine, delete
+from sqlmodel import Session, SQLModel, create_engine, delete
 
 from app.api.deps import get_db
 from app.core.config import settings
-from app.core.db import init_db
+from app.initial_data import init_db
 from app.main import app
 from app.models import Item, User
 from tests.utils.user import authentication_token_from_email

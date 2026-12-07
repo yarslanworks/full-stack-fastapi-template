@@ -1,22 +1,15 @@
 from typing import Any
 
 from fastapi import APIRouter
-from pydantic import BaseModel
 
 from app.api.deps import SessionDep
-from app.core.security import get_password_hash
-from app.models import (
-    User,
-    UserPublic,
-)
+from app.models import UserCreate, UserPublic
+from app.services.user_service import UserService
 
 router = APIRouter(tags=["private"], prefix="/private")
 
 
-class PrivateUserCreate(BaseModel):
-    email: str
-    password: str
-    full_name: str
+class PrivateUserCreate(UserCreate):
     is_verified: bool = False
 
 
@@ -25,14 +18,9 @@ def create_user(user_in: PrivateUserCreate, session: SessionDep) -> Any:
     """
     Create a new user.
     """
-
-    user = User(
+    user_create = UserCreate(
         email=user_in.email,
+        password=user_in.password,
         full_name=user_in.full_name,
-        hashed_password=get_password_hash(user_in.password),
     )
-
-    session.add(user)
-    session.commit()
-
-    return user
+    return UserService.create_user(session=session, user_create=user_create)

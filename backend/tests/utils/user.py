@@ -47,4 +47,3 @@ def authentication_token_from_email(
         user = UserService.update_user(session=db, db_user=user, user_in=user_in_update)
 
     return user_authentication_headers(client=client, email=email, password=password)
-
