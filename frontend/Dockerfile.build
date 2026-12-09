@@ -6,7 +6,7 @@ FROM docker.io/library/node:22-slim
 ARG TAG=1.0.0
 LABEL org.opencontainers.image.version=${TAG}
 
-RUN npm install -g pnpm@12.5.1
+RUN npm install -g pnpm@12.18.0
 
 WORKDIR /app/frontend
 
