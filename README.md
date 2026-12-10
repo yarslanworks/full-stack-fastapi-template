@@ -22,7 +22,7 @@ docker compose up -d
 
 **2. Backend** (from `backend/`):
 ```bash
-uv run odak dev
+uv run app dev
 ```
 
 **3. Frontend** (from `frontend/`):
@@ -83,5 +83,5 @@ bash scripts/generate-client.sh
 
 ## IDE Support
 
-1. Run the backend once (`cd backend && uv run odak dev`) to create `backend/.venv`.
+1. Run the backend once (`cd backend && uv run app dev`) to create `backend/.venv`.
 2. Select `backend/.venv/bin/python` as the workspace interpreter in VS Code.

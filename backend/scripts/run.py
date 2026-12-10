@@ -1,12 +1,11 @@
 #!/usr/bin/env python
-"""Odak backend task runner.
+"""Backend task runner.
 
-Mirrors the core-service `odak` task runner so backend workflows stay the
-same across the monorepo:
+Small task runner for backend workflows:
 
-    uv run odak dev
-    uv run odak init
-    uv run odak lint
+    uv run app dev
+    uv run app init
+    uv run app lint
 """
 
 from __future__ import annotations

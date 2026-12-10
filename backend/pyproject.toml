@@ -40,7 +40,7 @@ dev = [
 ]
 
 [project.scripts]
-odak = "scripts.run:main"
+app = "scripts.run:main"
 
 [build-system]
 requires = ["hatchling"]
